@@ -52,7 +52,7 @@ Right clicking in the Hierarchy Panel and selecting **Create Empty**
 
 ![image](https://user-images.githubusercontent.com/97295936/230189733-4f654cd9-02bf-4ae7-8f67-d639064d8db0.png)
 
-Navigating to the Inspector Panel on the right and click ** Add Component** and create a new script
+Navigating to the Inspector Panel on the right and click **Add Component** and create a new script
 
 ![image](https://user-images.githubusercontent.com/97295936/230189933-f6d68103-88cb-4740-83e4-218ecf2a2345.png)
 
@@ -66,11 +66,10 @@ using GoogleMobileAds.Api;
 
 public class SCRIPTNAME: MonoBehavior
 {
-public void Start()
-{
-	 MobileAds.Initialize((InitializationStatus initStatus) =>{ });
-
-}
+   public void Start()
+   {
+      MobileAds.Initialize((InitializationStatus initStatus) =>{ });
+   }
 
 }
 
@@ -90,12 +89,13 @@ Click **Add Component** on the Inspector panel to add a script called BannerAd. 
 
 ![image](https://user-images.githubusercontent.com/97295936/230190750-1eee5937-fb85-409c-9213-4dae8bc334ff.png)
 
-In the script we need to import the Google Ads SDK, check whether we are serving test ads, a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks.
+In the script we need to import the Google Ads SDK and check whether we are serving test ads. We also need a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks.
 
-Importing the Google Ads SDK is straightforward. On the top include
+Importing the Google Ads SDK is straightforward. On the top include:
+
 ```using GoogleMobileAds.Api;```
 
-To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId`` is the AdMob ad unit ID which the banner ad will display.
+To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId``` is the AdMob ad unit ID which the banner ad will display.
 ```
 #if UNITY_ANDROID
   private string _adUnitId = "ca-app-pub-3940256099942544/6300978111";
@@ -110,24 +110,25 @@ For a variable that references our banner ad, the type needs to be of ```BannerV
 
 ```static BannerView _bannerView;```
 
-To create the banner, we need a method that will check to see if the banner has been created, and if so, we want to destroy it before calling a constructor to create a new banner. Our method to create a banner will be called ```CreateBannerView()```. The constructor takes in three parameters, the AdMob ad unit ID, the size of the ad, and the position where the ad should be displayed. We will set our ad size to be the standard banner size (320 x 50) at the bottom of the screen. Below is what the method should look like to create the banner ad.
+For the banner creation method, we will go ahead and destroy it before calling a constructor to create a new banner. Our method to create a banner will be called ```CreateBannerView()```. The constructor takes in three parameters, the AdMob ad unit ID, the size of the ad, and the position where the ad should be displayed. We will set our ad size to be the standard banner size (320 x 50) at the bottom of the screen. Below is what the method should look like to create the banner ad.
 ```
 public void CreateBannerView()
 {
-if (_bannerView != null){DestoryAd();}
-_bannerView = new BannerView(_adUnitId, Ad.sizeBanner, AdPosition.Bottom);
+   DestoryAd();
+   _bannerView = new BannerView(_adUnitId, Ad.sizeBanner, AdPosition.Bottom);
 }
+```
 
-Notice that there is an error with ```DestoryAd()```. We will need to implement it, which is pretty straightforward. We just need to destroy whatever ```_bannerView``` is holding and set it to null. Below is what the method should look like. We defined the method as static to easily destroy the ad if we have another script that leaves the scene.
+Notice that there is an error with ```DestoryAd()```. We will need to implement it, which is pretty straightforward. We just need to destroy whatever ```_bannerView``` is holding and set it to null if the ```_bannerView``` isn't null already. We should check if it is null before destroying it to make sure the variable references a ```BannerView```. Below is what the method should look like. We defined the method as static to easily destroy the ad if we have another script that leaves the scene.
 
 ```
 public void static DestroyAd()
 {
-	if(_bannerView != null)
-	{
-		_bannerView.Destroy();
-		_bannerView = null;
-}
+   if(_bannerView != null)
+   {
+      _bannerView.Destroy();
+      _bannerView = null;
+   }
 }
 
 The last method we need to implement is loading the ad. We will need to create the ad if ```_bannerView``` is null with our ```CreateBannerView()``` method, create an ad request and then load the ad request to the banner. The method should look like this
@@ -148,12 +149,13 @@ The ```.AddKeyword()``` adds a keyword for targeting purposes.
 The last few things we will need to do is call the ```LoadAd()``` method in the ```Start()``` method and call the ```DestroyAd()``` when we are changing scenes.
 
 ## Interstitial Ad Implementation
-The process of Implementing the test interstitial ads is very similar to implementing the test banner ads. It requires importing the Google Ads SDK, checking whether we are serving test ads, a variable that references our banner ad, and implementing a few methods.  We will be implementing the interstitial ads when the player loses the game which is a common and recommended way to implement interstitial ads. In this tutorial we will be implementing the ad in the script that loads the game over screen.
+The process of Implementing the test interstitial ads is very similar to implementing the test banner ads. It requires importing the Google Ads SDK, checking whether we are serving test ads, implementing a few methods, and having a variable that references our banner ad.  We will be implementing the interstitial ads when the player loses the game which is a common and recommended way to implement interstitial ads. In this tutorial, we will be implementing the ad in the script that loads the game over screen.
 
-Importing the Google Ads SDK is straightforward. On the top include
+Importing the Google Ads SDK is straightforward. On the top include:
+
 ```using GoogleMobileAds.Api;```
 
-To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId`` is the AdMob ad unit ID which the banner ad will display.
+To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId``` is the AdMob ad unit ID that the banner ad will display.
 ```
 #if UNITY_ANDROID
   private string _adUnitId = "ca-app-pub-3940256099942544/6300978111";
@@ -164,7 +166,7 @@ To check whether we are serving test ads, The code below needs to be implemented
 #endif
 ```
 
-For a variable that references our ad, the type needs to be of ```InterstitialAd```. We will call this variable ```interstitialAd```. We will implement this variable in the class as an instance variable. The code to implement this show look like:
+For a variable that references our ad, the type needs to be of ```InterstitialAd```. We will call this variable ```interstitialAd```. We will implement this variable in the class as an instance variable. The code to implement this show looks like this:
 
 ```InterstitialAd interstitialAd;```
 
@@ -197,8 +199,10 @@ var adRequest = new AdRequest.Builder()
             });
 
 }
+```
 
-Like before in the banner ad, we need to define the method ```DestroyAd()```. Which again is straightforward. We need to use the ```Destroy()``` method on the interstitial ad variable and set the variable to null. However, we should do this if the interstitialAd is not null. Below is what the method should look like
+Like before in the banner ad, we need to define the method ```DestroyAd()```. Which again is straightforward. We need to use the ```Destroy()``` method on the interstitial ad variable and set the variable to null. However, we should do this if the interstitialAd is not null. Below is what the method should look like.
+
 ```
 public void DestroyAd()
 {
