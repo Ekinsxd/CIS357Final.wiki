@@ -132,8 +132,10 @@ public void static DestroyAd()
       _bannerView = null;
    }
 }
+```
 
 The last method we need to implement is loading the ad. We will need to create the ad if ```_bannerView``` is null with our ```CreateBannerView()``` method, create an ad request and then load the ad request to the banner. The method should look like this
+
 ```
 public void LoadAd()
     {
@@ -146,9 +148,16 @@ public void LoadAd()
         _bannerView.LoadAd(adRequest);
     }
 ```
+
 The ```.AddKeyword()``` adds a keyword for targeting purposes.
 
 The last few things we will need to do is call the ```LoadAd()``` method in the ```Start()``` method and call the ```DestroyAd()``` when we are changing scenes.
+```
+public void Start()
+{
+   LoadAd();
+}
+```
 
 ## Interstitial Ad Implementation
 The process of Implementing the test interstitial ads is very similar to implementing the test banner ads. It requires importing the Google Ads SDK, checking whether we are serving test ads, implementing a few methods, and having a variable that references our banner ad.  We will be implementing the interstitial ads when the player loses the game which is a common and recommended way to implement interstitial ads. In this tutorial, we will be implementing the ad in the script that loads the game over screen.
@@ -177,14 +186,14 @@ The first method that we need to implement is one that loads the ad; we will cal
 ```
 public void LoadInterstitialAd()
 {
-if(interstitialAd != null){DestroyAd();}
+   if(interstitialAd != null){DestroyAd();}
 
-var adRequest = new AdRequest.Builder()
-                .AddKeyword("unity-admob-sample")
-                .Build();
+   var adRequest = new AdRequest.Builder()
+                   .AddKeyword("unity-admob-sample")
+                   .Build();
 
 
-        	InterstitialAd.Load(_adUnitId, adRequest,
+   InterstitialAd.Load(_adUnitId, adRequest,
            	 (InterstitialAd ad, LoadAdError error) =>
             {
                 if (error != null || ad == null)
@@ -208,23 +217,24 @@ Like before in the banner ad, we need to define the method ```DestroyAd()```. Wh
 ```
 public void DestroyAd()
 {
-	if(interstitialAd != null)
-{
-interstitialAd.Destroy();
-	interstitialAd = null;
-}
+   if(interstitialAd != null)
+   {
+      interstitialAd.Destroy();
+      interstitialAd = null;
+   }
 }
 ```
-The next method that needs to be defined is one that shows the Ad. We will call this method ```ShowAd```. We only need to call the ```Show()``` method when the ```interstitialAd``` variable is not null and can be shown. To check whether the ad is ready to be shown we use the method ```CanShowAd()```. Below is what the method should look like.
+The next method that needs to be defined is one that shows the Ad. We will call this method ```ShowAd()```. We only need to call the ```Show()``` method when the ```interstitialAd``` variable is not null and can be shown. To check whether the ad is ready to be shown we use the method ```CanShowAd()```. Below is what the method should look like.
 
 ```
 public void ShowAd()
 {
-	if (interstitialAd != null && interstitialAd.CanShowAd()){interstitialAd.Show();}
+   if (interstitialAd != null && interstitialAd.CanShowAd()){interstitialAd.Show();}
 }
 ```
 
-Next, we need to define a way to preload the next interstitial ad. Interstitial ads are a one-time use object, so we need to create another object to request another interstitial ad. To do this, we will need a method that takes in an ```InterstitialAd``` for a parameter. We will call this method ```RegisterReloadHandler()``` The parameter is needed to hook up events to it. We should create a new interstitial ad when the user closes the ad screen using the ```OnAdFullScreenContentClosed``` event or when the ad fails to open using the ```OnAdFullScreenContentFailed`` event. Below is what the code should look like.
+Next, we need to define a way to preload the next interstitial ad. Interstitial ads are a one-time use object, so we need to create another object to request another interstitial ad. To do this, we will need a method that takes in an ```InterstitialAd``` for a parameter. We will call this method ```RegisterReloadHandler()``` The parameter is needed to hook up events to it. We should create a new interstitial ad when the user closes the ad screen using the ```OnAdFullScreenContentClosed``` event or when the ad fails to open using the ```OnAdFullScreenContentFailed``` event. Below is what the code should look like.
+
 ```
 private void RegisterReloadHandler(InterstitialAd ad)
 {
@@ -245,26 +255,28 @@ private void RegisterReloadHandler(InterstitialAd ad)
 ```
 
 The last thing to do is to use the created methods in the methods that load the game over screen or load a different scene. In the ```GoToMainMenu()``` method (which loads a different scene) we will only call the ```DestroyAd()``` method. In the method that loads the game over scene, we want to call ```LoadInterstitialAd()```,```ShowAd()```, and ```RegisterReloadHandler(interstitialAd)``` before displaying the game over scene. Below is an example.
+
 ```
 public void GoToMainMenu()
 {
-        Time.timeScale = 1f;
-        DestroyAd();
-        BannerAd.DestroyAd();
-        SceneManager.LoadScene("Start Screen");
+   Time.timeScale = 1f;
+   DestroyAd();
+   BannerAd.DestroyAd();
+   SceneManager.LoadScene("Start Screen");
 }
 public void LoadGameOver()
 {
-        this.LoadInterstitialAd();
-        this.ShowAd();
-        this.RegisterReloadHandler(interstitialAd);
+   this.LoadInterstitialAd();
+   this.ShowAd();
+   this.RegisterReloadHandler(interstitialAd);
 
-        gameOverMenu.SetActive(true);
-        Time.timeScale = 0f;
-        isPaused = true;
+   gameOverMenu.SetActive(true);
+   Time.timeScale = 0f;
+   isPaused = true;
  }
 
 ```
+
 # Conclusion
 Throughout this tutorial you learned how to implement banner and interstitial ads using the Google Ads SDK for Unity. It required installing Unity, Android Studio and the Google Ads SDK with Unity and the SDK being the main focus as Android Studio was only used for building the app. Although we implemented it in a simple game in Unity, their implementation of these ads can apply to any app. 
 
@@ -274,10 +286,15 @@ We wish you luck in your monetization endeavors.
 
 # See Also
 https://developers.google.com/admob/unity/quick-start
+
 https://developers.google.com/admob/unity/banner
+
 https://developers.google.com/admob/unity/interstitial
+
 https://www.youtube.com/watch?v=tfzwyNS1LUY
+
 https://developers.google.com/android/reference/com/google/android/gms/ads/AdRequest.Builder#addKeyword(java.lang.String)
+
 
 
 
