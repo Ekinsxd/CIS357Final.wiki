@@ -4,6 +4,7 @@ In this Android programming tutorial, we will be implementing Google Mobile Ads 
 
 
 ![image](https://user-images.githubusercontent.com/97295936/230186690-f0b22c29-1280-4e8f-8bd4-224ae9d8bf4a.png)
+
 ![image](https://user-images.githubusercontent.com/97295936/230186740-433bbbab-12a4-42c7-a18b-306ab0281809.png)
 
 # Getting Started
