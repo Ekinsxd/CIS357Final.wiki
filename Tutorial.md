@@ -30,9 +30,11 @@ First we need to import the SDK. First open your Unity project, then on the top 
 
 ![image](https://user-images.githubusercontent.com/97295936/230188826-b9e7d3b6-b662-4f93-b715-9ed28293005d.png)
 
+
 Select all the files and click Import on the bottom right corner.
 
 ![image](https://user-images.githubusercontent.com/97295936/230188948-a535fdc9-6622-4cf5-82f7-3346d0605c57.png)
+
 
 After that we need to set the AdMob app ID by going to the toolbar and selecting Assets, Google Mobile Ads, Settings and paste in our App ID (from registering our app).
 
