@@ -31,13 +31,17 @@ To install Android Studio, go to this website: https://developer.android.com/stu
 ## Mobile Ads SDK Installation
 The last part of the installation is to install the Mobile Ads Unity plugin which can be found at: https://github.com/googleads/googleads-mobile-unity/releases/tag/v8.0.0. We recommend downloading the GoogleMobileAds-v8.0.0.unitypackage (at the time of this writing).
 
-Before going into the main step-by-step instructions on implementing Google Ads, we recommend that you create a complete game before proceeding. 
-
-Once you have met the requirements, you are ready to begin!
-
 # Instructions
 
-## Initial Set Up
+## Game Set up
+
+### Creating the Scene
+
+### Creating the UI
+
+### Adding functionality to UI
+
+## Ad Set Up
 First we need to import the SDK. First open your Unity project, then on the top toolbar select Assets, Import Package, Custom Package and locate the Mobile Ads SDK that you just installed.
 
 ![image](https://user-images.githubusercontent.com/97295936/230188826-b9e7d3b6-b662-4f93-b715-9ed28293005d.png)
@@ -62,11 +66,11 @@ To find our App ID, go to [https://apps.admob.com](https://apps.admob.com/?utm_s
 
 After that we need to initialize the Mobile Ads SDK by the ```MobileAds.Initialize()``` method. This should be done once. A way to implement this is to first create a GameObject preferably an empty object and give it a script that will contain the ```MobileAds.Initalize()``` method. This is done by:
 
-Right clicking in the Hierarchy Panel and selecting **Create Empty**
+Right-clicking in the Hierarchy Panel and selecting **Create Empty**
 
 ![image](https://user-images.githubusercontent.com/97295936/230189733-4f654cd9-02bf-4ae7-8f67-d639064d8db0.png)
 
-Navigating to the Inspector Panel on the right and click **Add Component** and create a new script
+Navigating to the Inspector Panel on the right and click **Add Component** and create a new script. We will call this script _BannerAd_ so that we can also create a banner ad in the same script (explained in the next section). We will also rename the Empty Object _Banner Ad_ to make it easier to understand what the object is for.
 
 ![image](https://user-images.githubusercontent.com/97295936/230189933-f6d68103-88cb-4740-83e4-218ecf2a2345.png)
 
@@ -78,7 +82,7 @@ importing the SDK with ```using GoogleMobileAds.Api;``` and call ```MobileAds.In
 //OTHER IMPORTS
 using GoogleMobileAds.Api;
 
-public class SCRIPTNAME: MonoBehavior
+public class BannerAd: MonoBehavior
 {
    public void Start()
    {
@@ -89,25 +93,11 @@ public class SCRIPTNAME: MonoBehavior
 
 ```
 
-After that, you are ready to create Ads. The next section will show you how to implement banner and interstitial test ads. Implementing test ads are important so you don’t charge Google advertisers which may risk your account being flagged for invalid activity.
+After that, you are ready to create Ads. The next sections will show you how to implement banner and interstitial test ads. Implementing test ads are important so you don’t charge Google advertisers which may risk your account being flagged for invalid activity.
 
-## Banner Ad Implementation
+### Banner Ad Implementation
 
-When creating a banner ad, we first want to decide where to place the banner ad. In our case, we will be creating a banner ad on the bottom of the screen on the main gameplay scene. To create the banner ad we need a GameObject to hold the script that deals with the banner ads. The process of displaying a banner is creating, loading, and then destroying the banner. So to do this we will:
-
-Right-click in the Hierarchy Panel and Create Empty. We will call this GameObject _Banner Ad_.
-
-![image](https://user-images.githubusercontent.com/97295936/230190444-68bfeba1-dd4d-4115-a28d-7857e928b73f.png)
-
-Click **Add Component** on the Inspector panel to add a script called BannerAd. The end result should look like this
-
-![image](https://user-images.githubusercontent.com/97295936/230190750-1eee5937-fb85-409c-9213-4dae8bc334ff.png)
-
-In the script we need to import the Google Ads SDK and check whether we are serving test ads. We also need a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks.
-
-Importing the Google Ads SDK is straightforward. On the top include:
-
-```using GoogleMobileAds.Api;```
+In the script, we need to check whether we are serving test ads. We also need a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks.
 
 To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId``` is the AdMob ad unit ID which the banner ad will display.
 ```
@@ -171,8 +161,8 @@ public void Start()
 }
 ```
 
-## Interstitial Ad Implementation
-The process of Implementing the test interstitial ads is very similar to implementing the test banner ads. It requires importing the Google Ads SDK, checking whether we are serving test ads, implementing a few methods, and having a variable that references our banner ad.  We will be implementing the interstitial ads when the player loses the game which is a common and recommended way to implement interstitial ads. In this tutorial, we will be implementing the ad in the script that loads the game over screen.
+### Interstitial Ad Implementation
+The process of Implementing the test interstitial ads is very similar to implementing the test banner ads. It requires importing the Google Ads SDK, checking whether we are serving test ads, implementing a few methods, and having a variable that references our banner ad.  We will be implementing the interstitial ads when the player loses the game which is a common and recommended way to implement interstitial ads. In this tutorial, we will be implementing the ad in the script that loads the game over screen. In this case the script is called ```MenuFunctions```.
 
 Importing the Google Ads SDK is straightforward. On the top include:
 
