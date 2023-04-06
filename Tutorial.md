@@ -1,6 +1,6 @@
 # Overview
 
-In this Android programming tutorial, we will be implementing Google Mobile Ads in a Unity game project and then importing it into Android Studio. Implementing ads is a way to monetize an app. We will be implementing two types of ads in this tutorial: a banner ad in the gameplay screen (shown in the first image below) and an Interstitial ad when the player loses the game (the second image below). These ads can be applied in any app, not just in a game, but in this tutorial we will be implementing the ads in a typical mobile game that you may have seen before in an advertisement.
+In this Android programming tutorial, we will be implementing Google Mobile Ads in a Unity game project and then importing it into Android Studio. Implementing ads is a way to monetize an app. We will be implementing two types of ads in this tutorial: a banner ad in the gameplay screen (shown in the first image below) and an interstitial ad when the player loses the game (the second image below). These ads can be applied in any app, not just in a game, but in this tutorial we will be implementing the ads in a typical mobile game that you may have seen before in an advertisement.
 
 
 ![image](https://user-images.githubusercontent.com/97295936/230186690-f0b22c29-1280-4e8f-8bd4-224ae9d8bf4a.png)
@@ -8,10 +8,22 @@ In this Android programming tutorial, we will be implementing Google Mobile Ads 
 ![image](https://user-images.githubusercontent.com/97295936/230186740-433bbbab-12a4-42c7-a18b-306ab0281809.png)
 
 # Getting Started
-Through this tutorial, Unity, Android Studio, and the Mobile Ads Unity plugin are required. For Unity the version must be higher than 2019. Unity is where we will be implementing ads in our game and building for Android while Android Studio is used to also build the app and run it in an emulator. In this tutorial we used the latest long term support at the time of this tutorial (2021.3.19f1). When deploying to Android, the Target Android API level must be level 16 or higher and Google Play Services must be 18.1.0 or higher. It’s also recommended to [create an AdMob account](https://support.google.com/admob/answer/2784575) to set up payment details and [register the Android app](https://support.google.com/admob/answer/2773509). Registering the Android App is important to obtain the App ID. Clicking on the two previous links will provide you steps on how to complete this process, so we won’t be explaining them in this tutorial. If you already have Unity and Android Studio installed, skip ahead to the Mobile Ads SDK Installation.
+Through this tutorial, Unity, Android Studio, and the Mobile Ads Unity plugin are required. For Unity the version must be higher than 2019. Unity is where we will be implementing ads in our game and building for Android. Android Studio is used to also build the app and run it in an emulator. In this tutorial, we used the latest long-term support at the time of this tutorial (2021.3.19f1). When deploying to Android, the Target Android API level must be level 16 or higher and Google Play Services must be 18.1.0 or higher. It’s also recommended to [create an AdMob account](https://support.google.com/admob/answer/2784575) and [register the Android app](https://support.google.com/admob/answer/2773509). Registering the Android App is important to obtain the App ID. Clicking on the two previous links will provide you steps on how to complete this process, so we won’t be explaining them in this tutorial. 
 
 ## Unity Installation
-To install Unity, we will need to install Unity Hub. The link to install Unity Hub is https://unity.com/download. After the installation is completed, open Unity Hub, select Installs on the left side, select Install Editor in the upper right corner, and select a version of Unity (an LTS version is recommended).
+To install Unity, we will need to install Unity Hub first. The link to install Unity Hub is https://unity.com/download. After the installation is completed, open Unity Hub, select Installs on the left side, select Install Editor in the upper right corner, and select a version of Unity (an LTS version is recommended).
+
+Next, we want to install the module to build an Android app. To do this, we will first create or open any project, and go the the **File** settings and select the **Build Settings**.
+
+![image](https://user-images.githubusercontent.com/97295936/230378616-92e2ffd2-fa1d-462a-9e35-5fc68eaec049.png)
+
+
+From there click on **Android** under the platform section and click on **Install with Unity Hub**
+![image](https://user-images.githubusercontent.com/97295936/230378751-858bc9c1-8e34-44d2-bd6b-40b86c1f4721.png)
+
+Make sure **Android Build Support** is select and hit **Continue**
+
+![image](https://user-images.githubusercontent.com/97295936/230378867-f3da7c60-fc90-4f9f-8606-70c493295b46.png)
 
 ## Android Installation
 To install Android Studio, go to this website: https://developer.android.com/studio and install the latest version of Android Studio. If you don’t own an Android device, you’ll want to configure an emulator to test the app. Make sure that when configuring the emulator the API is higher than 16.
@@ -278,7 +290,7 @@ public void LoadGameOver()
 ```
 
 # Conclusion
-Throughout this tutorial you learned how to implement banner and interstitial ads using the Google Ads SDK for Unity. It required installing Unity, Android Studio and the Google Ads SDK with Unity and the SDK being the main focus as Android Studio was only used for building the app. Although we implemented it in a simple game in Unity, their implementation of these ads can apply to any app. 
+Throughout this tutorial you learned how to implement banner and interstitial ads using the Google Ads SDK for Unity. It required installing Unity, Android Studio and the Google Ads SDK with Unity and the SDK being the main focus as Android Studio was only used for building the app. Although we implemented it in a simple game in Unity, their implementation of these ads can apply to any app.
 
 For more customization of the ads such as actions to do after clicking on an ad, see the “See Also” section below.
 
