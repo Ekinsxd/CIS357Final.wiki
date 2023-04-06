@@ -8,16 +8,22 @@ In this Android programming tutorial, we will be implementing Google Mobile Ads 
 ![image](https://user-images.githubusercontent.com/97295936/230186740-433bbbab-12a4-42c7-a18b-306ab0281809.png)
 
 # Getting Started
-Through this tutorial, Unity, Android Studio, and the Mobile Ads Unity plugin are required. For Unity the version must be higher than 2019. Unity is where we will be implementing ads in our game and building for Android. Android Studio is used to also build the app and run it in an emulator. In this tutorial, we used the latest long-term support at the time of this tutorial (2021.3.19f1). When deploying to Android, the Target Android API level must be level 16 or higher and Google Play Services must be 18.1.0 or higher. It’s also recommended to [create an AdMob account](https://support.google.com/admob/answer/2784575) and [register the Android app](https://support.google.com/admob/answer/2773509). Registering the Android App is important to obtain the App ID. Clicking on the two previous links will provide you steps on how to complete this process, so we won’t be explaining them in this tutorial. 
+Through this tutorial, Unity, Android Studio, and the Mobile Ads Unity plugin are required. For Unity the version must be higher than 2019. Unity is where we will be implementing ads in our game and building for Android. Android Studio is used to also build the app and run it in an emulator. In this tutorial, we used the latest long-term support at the time of this tutorial (2021.3.19f1). When deploying to Android, the Target Android API level must be level 16 or higher and Google Play Services must be 18.1.0 or higher. It’s also recommended to [create an AdMob account](https://support.google.com/admob/answer/2784575) and [register the Android app](https://support.google.com/admob/answer/2773509). Registering the Android App is important to obtain the App ID. Clicking on the two previous links will provide you steps on how to complete this process, so we won’t be explaining them in this tutorial.
 
 ## Unity Installation
 To install Unity, we will need to install Unity Hub first. The link to install Unity Hub is https://unity.com/download. After the installation is completed, open Unity Hub, select Installs on the left side, select Install Editor in the upper right corner, and select a version of Unity (an LTS version is recommended).
 
 When the version is installed, click the settings Icon and select **Add modules**
+![image](https://user-images.githubusercontent.com/97295936/230463148-cb0e98c9-4f6e-44ac-949e-181a3ee13780.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230463260-33c49bc8-e231-4aea-9a2b-7d0fb061421d.png)
 
 Make sure **Android Build Support** is selected and hit **Continue**
 
 ![image](https://user-images.githubusercontent.com/97295936/230378867-f3da7c60-fc90-4f9f-8606-70c493295b46.png)
+
+# **[TODO]: Assets Installation**
+
 
 ## Android Installation
 To install Android Studio, go to this website: https://developer.android.com/studio and install the latest version of Android Studio. If you don’t own an Android device, you’ll want to configure an emulator to test the app. Make sure that when configuring the emulator the API is higher than 16.
@@ -28,12 +34,99 @@ The last part of the installation is to install the Mobile Ads Unity plugin whic
 # Instructions
 
 ## Game Set up
+Let's first create the project by going to the **Projects** on the left and clicking on **New Project**.
 
-### Creating the Scene
+![image](https://user-images.githubusercontent.com/97295936/230463658-86b71564-1a7f-4913-bead-4bd1834b1ee8.png)
 
-### Creating the UI
+In the search bar type "Mobile" and select the **3D Mobile**. Give the Project and name and a place to store the project before hitting **Create project** button.
 
-### Adding functionality to UI
+![image](https://user-images.githubusercontent.com/97295936/230464268-06cefca1-dba8-45b6-b6c4-dfd4377437ca.png)
+
+After that double-click on the project, and you are ready to start creating the game.
+
+### Start Scene
+Let's first start by renaming the current scene we are at. To do this go to the Project panel and select the **Assets** folder. Locate the scene name that is displayed in the hierarchy and rename it to _Start Screen_. If a pop-up appears to reload the scene, hit **OK**. The Hierarchy panel should look like this after.
+![image](https://user-images.githubusercontent.com/97295936/230466899-b5f08ee9-b51e-453f-ac5f-7655350f9560.png)
+
+#### Creating Start Scene UI
+Next, we will create a canvas for the UI. We do this by right-clicking on the Hierarchy panel and selecting **UI > Canvas** 
+![image](https://user-images.githubusercontent.com/97295936/230467683-f727dec6-a443-4214-beaf-342950bbc2fb.png)
+
+On the Inspector panel on the right select the **UI Scale Mode** to **Scale With Screen Size**
+
+![image](https://user-images.githubusercontent.com/97295936/230469589-b71e7f00-638e-49d5-b515-5a7ceb52e39d.png)
+
+Next right-click on the Canvas and go to **UI > Panel** to create a background. We will rename this panel to **Background** for readability. We will also go to the right and change the background color to Black in the Inspector panel; however, you are free to change the background as you wish.
+
+![image](https://user-images.githubusercontent.com/97295936/230469033-87f4728f-71a2-48aa-84e8-34b7073211be.png)
+
+Next, we will add the game title and the play button.
+
+Let's first create the game title by right-clicking on **Background** in the Hierarchy Panel and selecting **UI > Text - TextMeshPro**. To stylize the text, go to the Inspector panel and change what you wish. We will be changing the font size to 48, and coloring the text red. We will also be moving the text up by clicking on the text in the Scene view and moving it slightly upwards.
+
+To see what the screen will look like, Select the **Game** and select **Simulator** on the first drop-down on the left.
+
+![image](https://user-images.githubusercontent.com/97295936/230471799-b3ee82b7-c22e-4573-88a5-27c1ede378e8.png)
+
+After that, you are able to see what the UI looks like on a certain device. You can change the device by selecting the phone of your choice on the second drop-down. Here is what our screen looks like so far on the Google Pixel 5.
+
+![image](https://user-images.githubusercontent.com/97295936/230472310-293a70db-1b3f-48ce-95d6-5ab28514a08c.png)
+
+Now for the play button, right-click on the **Background** and go to **UI > Button - TextMeshPro**. Style the button on the Inspector panel on the right. To change the button text, select the game object **Text (TMP)** that is nested under the button and change the text input in the Inspector panel. We've also renamed the button to **Play Button**.
+
+![image](https://user-images.githubusercontent.com/97295936/230474095-bb6a5886-ce53-470b-bc1c-110efe52d933.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230474159-9a24ed54-13df-41b5-9434-dd950d3b8393.png)
+
+We resized the button by selecting the button in the View scene and selecting the rect tool.
+
+![image](https://user-images.githubusercontent.com/97295936/230474398-ecbbfaa5-10e8-4cde-b343-c17c746340f9.png)
+
+#### Start Scene UI functionality
+
+Now that we have the UI displayed, let's add some functionality to it by clicking on the **Canvas** in the hierarchy and clicking **Add Component** in the Inspector panel on the right. Here let's type in the name of the script (we called it **UIMainMenuController**) and click **New Script** and hit **Create and Add**.
+
+![image](https://user-images.githubusercontent.com/97295936/230476804-de9e10d5-3a2d-4272-ba8f-093cdaa170de.png)
+
+In the script, we can remove all the class methods and just create one method called ```StartGame()```. Before writing the method body, we need to import the scene manager in our script by having ```using UnityEngine.SceneManagement;``` on the top of the script.
+
+After that we can call ```SceneManger.LoadGame("game");``` in the ```StartGame()``` function. ```"game"``` is what we will name our scene. You are free to change it but make sure that when you create a new scene you name the scene accordingly.
+
+Below is what the script should look like.
+
+```
+...
+using UnityEngine.SceneMangement;
+
+public class UIMainMenuController: MonoBehavior
+{
+   public void StartGame(){ SceneManager.LoadScene("game");}
+}
+
+```
+The last thing we need to do is to hook it up to our button. We will need to click on the button in the Hierarchy panel and on the Inspector panel, scroll down until you see **OnClick** property.
+
+![image](https://user-images.githubusercontent.com/97295936/230479718-9adcd71b-3bac-4497-a2ce-209756ebe195.png)
+
+From there click the **+** and select the circle icon and find the **Canvas** game object.
+
+![image](https://user-images.githubusercontent.com/97295936/230480602-f7197f23-9c36-4ec2-88dd-40eda072919f.png)
+
+Next click on the right drop-down and find the method ```StartGame()``` (or what you named it to).
+
+![image](https://user-images.githubusercontent.com/97295936/230480976-4872039c-c142-418a-81a9-612a58e01378.png)
+
+Next we will be implementing the game scene.
+
+### Game Scene
+
+Let's first create a new scene by right-clicking on the Project panel and going to **Create > Scene**. Be sure to rename the scene appropriately. In this case our scene is called **game**.
+
+![image](https://user-images.githubusercontent.com/97295936/230481693-aad78c26-306a-4ebd-8373-58b02990d6c2.png)
+
+
+
+
 
 ## Ad Set Up
 First we need to import the SDK. On the top toolbar select Assets, Import Package, Custom Package and locate the Mobile Ads SDK that you just installed.
