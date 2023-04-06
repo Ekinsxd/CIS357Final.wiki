@@ -13,15 +13,9 @@ Through this tutorial, Unity, Android Studio, and the Mobile Ads Unity plugin ar
 ## Unity Installation
 To install Unity, we will need to install Unity Hub first. The link to install Unity Hub is https://unity.com/download. After the installation is completed, open Unity Hub, select Installs on the left side, select Install Editor in the upper right corner, and select a version of Unity (an LTS version is recommended).
 
-Next, we want to install the module to build an Android app. To do this, we will first create or open any project, and go the the **File** settings and select the **Build Settings**.
+When the version is installed, click the settings Icon and select **Add modules**
 
-![image](https://user-images.githubusercontent.com/97295936/230378616-92e2ffd2-fa1d-462a-9e35-5fc68eaec049.png)
-
-
-From there click on **Android** under the platform section and click on **Install with Unity Hub**
-![image](https://user-images.githubusercontent.com/97295936/230378751-858bc9c1-8e34-44d2-bd6b-40b86c1f4721.png)
-
-Make sure **Android Build Support** is select and hit **Continue**
+Make sure **Android Build Support** is selected and hit **Continue**
 
 ![image](https://user-images.githubusercontent.com/97295936/230378867-f3da7c60-fc90-4f9f-8606-70c493295b46.png)
 
@@ -42,7 +36,7 @@ The last part of the installation is to install the Mobile Ads Unity plugin whic
 ### Adding functionality to UI
 
 ## Ad Set Up
-First we need to import the SDK. First open your Unity project, then on the top toolbar select Assets, Import Package, Custom Package and locate the Mobile Ads SDK that you just installed.
+First we need to import the SDK. On the top toolbar select Assets, Import Package, Custom Package and locate the Mobile Ads SDK that you just installed.
 
 ![image](https://user-images.githubusercontent.com/97295936/230188826-b9e7d3b6-b662-4f93-b715-9ed28293005d.png)
 
