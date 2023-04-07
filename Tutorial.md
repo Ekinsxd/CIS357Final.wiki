@@ -124,6 +124,93 @@ Let's first create a new scene by right-clicking on the Project panel and going 
 
 ![image](https://user-images.githubusercontent.com/97295936/230481693-aad78c26-306a-4ebd-8373-58b02990d6c2.png)
 
+Let's save the current scene before changing it to the game scene by going to **File > Save**. 
+
+![image](https://user-images.githubusercontent.com/97295936/230637384-33cd6093-7ac3-4295-85b5-08665f73c6c7.png)
+
+Double-click on the new scene in the Project panel to change scenes.
+
+Let's first change the background by clicking on the camera in the Hierarchy and then go to the drop-down next to **Clear Flags** and select **Solid Color**. We will then click on the input next to the background and set it to black.
+
+![image](https://user-images.githubusercontent.com/97295936/230637193-9facd0f1-a636-4435-b040-15f61e8291a8.png)
+
+#### Game Scene UI
+
+Like before let's create a canvas by right-clicking anywhere in the Hierarchy panel and navigate to **UI > Canvas**. Let's also set the **UI Scale Mode** to **Scale with Screen Size** in the Properties Panel.
+
+![image](https://user-images.githubusercontent.com/97295936/230630675-6c69fbf3-9dae-4945-8727-751f529fb55b.png)
+
+In this canvas, we will be creating text to keep track of the score and a settings button that when clicked, pauses the game and allows the user to resume the game or return to the Start Screen.
+
+Let's first create the Score label by right-clicking the **Canvas** in the Hierarchy panel and going to **UI > Text - TextMeshPro**. For readability, we'll name the text **ScoreLabel**, change the text to white with a font size of 48 in the Inspector panel, and set the alignment to **middle**.
+
+![image](https://user-images.githubusercontent.com/97295936/230636372-be000a75-1773-4a46-8939-8b73145b6c6c.png)
+ 
+Now we will be moving the text slightly below the top left corner of the screen. Let's first anchor the text by clicking the square on under the **Rect Transform** property.
+
+![image](https://user-images.githubusercontent.com/97295936/230632214-4020d90c-c632-4d8a-ad2a-acc06b7ae7bd.png)
+
+From here we will **Alt + Click** the Top Left option.
+
+![image](https://user-images.githubusercontent.com/97295936/230632350-7145a9b0-2a24-48f1-9def-8aa303ec3874.png)
+
+We'll then click on the text in the View and move it slightly downwards. It should look something like this.
+
+![image](https://user-images.githubusercontent.com/97295936/230632711-0bcc84b0-788c-486d-bdc8-797f317b87b7.png)
+
+Next, it's time for the button.
+
+Again, let's right-click on **Canvas** and go to **UI > Button - TextMeshPro**. We'll name this button **Pause Button**. We will then change its anchor point by clicking on the square in the **Rect Transform** and **Alt+Click** the Top Right option.
+
+![image](https://user-images.githubusercontent.com/97295936/230635900-e0c77a52-f6ac-496c-a89d-a94f2e7dde83.png)
+
+Let's delete its child (**Text (TMP)**) and add an image instead by right-clicking the button and going to **UI > Image**. We will then select the image in the Hierarchy, go to the Inspector panel, and make it stretch to fit the entire space by clicking on the square in the **Rect Transform** and selecting the square in the bottom right corner.
+
+![image](https://user-images.githubusercontent.com/97295936/230634126-991285cd-5a4b-44dd-bf1b-189844b22a5c.png)
+
+Before we add the image to the button we need to make sure the texture is a sprite. To do this find and select the image in the Project panel, and change the **Texture Type** to **Sprite (2D & UI)** in the Inspector panel.
+
+![image](https://user-images.githubusercontent.com/97295936/230634971-c263a170-54e0-40a4-9028-82f0322a5b7c.png)
+
+After that, we click on the image game object in the Hierarchy panel and drag the image to the **Source Image** property.
+
+![image](https://user-images.githubusercontent.com/97295936/230635488-edcde0a6-1e40-4741-8a83-ae37d6297712.png)
+
+Let's click on the button in the View to move it slightly downwards. We'll also resize the button to 83x83 by modifying the width and height in the Inspector panel.
+
+![image](https://user-images.githubusercontent.com/97295936/230636691-a0a119d1-f9ad-4479-a9c5-4c76cea3e0b5.png)
+
+Now we will be creating the UI for the Pause and Game Over screen. We'll implement it in this scene.
+
+Let's first right-click on the camera and create another canvas. We are creating a canvas under the camera so that the backdrop doesn't clip any of the game objects that the player can see. Make sure the created canvas **Scales with UI**.
+
+Next, create a panel by right-clicking on our new canvas and go to **UI > Panel**. Select the created panel and rename this to **Pause Menu**. We will also set the background of the panel to white with some transparency. Make sure the Panel stretches to cover the entire canvas.
+
+![image](https://user-images.githubusercontent.com/97295936/230639142-85ffbea5-609a-47ae-ab41-63610e8c76f0.png)
+
+Next, we will create another panel called **White Background** that is white but completely opaque. We'll set the stretch to **middle stretch** with 200 from the left and right. We'll also set the height to around 585.
+
+![image](https://user-images.githubusercontent.com/97295936/230639653-f6768d04-e2aa-4c52-8e95-f267d3f7d3b6.png)
+
+From there we will create a text label, call it **Settings Label**, set the text to **Settings**, change text color to black, increase the font to 36, and set the **Anchor Presets** to **Top Center** by **Alt+Click** Top Center.
+
+![image](https://user-images.githubusercontent.com/97295936/230640556-179339be-76ca-48d9-a297-87dc397b0f3b.png)
+
+We'll add a button and set the **Anchor Point** to **Stretch Middle** with 20 on the left and right size, and a height of 80. We'll call this button **Resume Button** and set its child **Text (TMP)** to "Resume". We will then move the button slightly upwards by clicking on the button on the View.
+
+We'll clone this button by clicking the button on the Hierarchy and pressing **Ctrl+D**. We'll then select the duplicate and move it slightly downwards and change the name to **Main Menu Button** and the text label to "Main Menu". Below is the end result.
+
+![image](https://user-images.githubusercontent.com/97295936/230645370-aa11de04-9fbf-4bda-abc4-a469198289f2.png)
+
+The last thing is creating the game over screen. We can easily do this by duplicating the **Pause Menu** object with **Ctrl + D**.
+
+To avoid seeing the Pause Menu, we can deactivate it in the Inspector panel by unchecking the top checkbox.
+
+![image](https://user-images.githubusercontent.com/97295936/230644603-b32f7015-4e5d-432b-99aa-09b4c634ff0d.png)
+
+Now rename the duplicate to **Game Over Overlay** and change the text from "Settings" to "Game Over!" and the button text from "Resume" to "Retry". You also might want to rename the changed game objects. We will then change the backdrop to red. Below is the end result.
+
+![image](https://user-images.githubusercontent.com/97295936/230645278-e6bc1973-bd3a-4add-bb70-1f464a0ef2d0.png)
 
 
 
