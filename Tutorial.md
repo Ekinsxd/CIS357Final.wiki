@@ -281,8 +281,25 @@ public void RestartGame()
 }
 ```
 
+Now it's time to link the methods to the buttons. To do this we just select the buttons in the Hierarchy Panel, and on the **On Click()**, we press the **+**, find the **Menu Manager** game object and select the appropriate method in the drop-down.
 
+![image](https://user-images.githubusercontent.com/97295936/230726911-b6af167f-12cc-4369-a1a9-eca51cfbb862.png)
 
+![image](https://user-images.githubusercontent.com/97295936/230726932-e5c163a0-e4b8-4b3b-9ed9-f1d246b6070c.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230726944-621e8961-c873-4fdf-b026-787c4d4fb5f2.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230726957-24289492-23c0-4fee-8004-2429c615edc7.png)
+
+Next, we need to set the **Game Over Overlay** and **Pause Menu** to non-active so they don't show up when the scene starts. We do this by checking the first checkmark.
+
+![image](https://user-images.githubusercontent.com/97295936/230727011-5423c960-f282-4a0e-88b2-9126d7f47640.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230727020-b5371e40-84b5-4505-b02a-b6a01b71c1f0.png)
+
+Now, we need to link the scenes together. To do this go to **File > Build Settings**. A pop-up should appear, and from there click on **Add Open Scenes** and add the **Start Screen** and **game** respectively. 
+
+![image](https://user-images.githubusercontent.com/97295936/230727211-6e7d6853-b3e8-47bb-99a1-73ee848eb931.png)
 
 ## Ad Set Up
 First we need to import the SDK. On the top toolbar select Assets, Import Package, Custom Package and locate the Mobile Ads SDK that you just installed.
