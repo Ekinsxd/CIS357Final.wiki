@@ -212,6 +212,75 @@ Now rename the duplicate to **Game Over Overlay** and change the text from "Sett
 
 ![image](https://user-images.githubusercontent.com/97295936/230645278-e6bc1973-bd3a-4add-bb70-1f464a0ef2d0.png)
 
+#### Game Scene UI Functionality
+
+To make the buttons work, we first need to have a script and store it in a game object. Let's first create an empty object by right-clicking the hierarchy and go to **Create Empty**. Let's call this object **Menu Manager.** Now select the game object and add a script by going to the Inspector panel and **Add Component**. We will create a script called **MenuFunction** by typing it in the search bar and pressing **Create and Add**.
+
+The first thing we need to do is to import ```UnityEngine.SceneManager```. The next thing we need to do is get a reference to the **Pause Menu** and **Game Over Overlay** game objects. To do this we need to create field variables of ```GameObject``` and that has the property ```[SerializeField]```. Below is an example. Another field variable that we might need is one that let other scripts know that the game is paused.
+
+```
+[SerializeField] GameObject pauseMenu;
+[SerializeField] GameObject gameOverMenu;
+public static bool isPaused = false;
+```
+
+After that, we will create the methods ```PauseGame()```, ```RestartGame()```, ```GoToMainMenu()```, ```ResumeGame()```, and ```LoadGameOver()```.
+
+For the ```PauseGame()``` method we need to show the pause menu, let other scripts know the game is paused, and pause the game. To do this we set the pause menu object to true, set the timescale to 0 and set the variable to true. Below is what the method should look like.
+
+```
+public void PauseGame()
+{
+   pauseMenu.SetActive(true);
+   Time.timeScale = 0f;
+   isPaused = true;
+}
+```
+
+The ```ResumeGame()``` method is the opposite of ```PauseGame()```, so we just need to undo the changes. Below is what the method should look like.
+
+```
+public void ResumeGame()
+{
+   pauseMenu.SetActive(false);
+   Time.timeScale = 1f;
+   isPaused = false;
+}
+```
+
+For the ```GoToMainMenu()``` method, we want to unpause the game, and then load then navigate to the main menu/start screen. Below is what the method should look like. Make sure the augment of ```LoadScene()``` references to the start scene.
+
+```
+public void GoToMainMenu()
+{
+   Time.timeScale = 1f;
+   isPaused = false;
+   SceneManager.LoadScene("Start Screen");
+}
+```
+
+For the ```LoadGameOver()``` method we need to display the game over menu, and pause the game. Below is what the function should look like.
+
+```
+public void LoadGameOver()
+{
+   gameOverMenu.SetActive(true);
+   Time.timeScale = 0f;
+   isPaused = true;
+}
+```
+
+For the ```RestartGame()``` method we should resume the game, and reload the scene again. Below is what the function should look like.
+
+```
+public void RestartGame()
+{
+   Time.timeScale = 1f;
+   isPaused = false;
+   SceneManager.LoadScene("game");
+}
+```
+
 
 
 
