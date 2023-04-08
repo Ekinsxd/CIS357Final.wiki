@@ -330,7 +330,7 @@ Right-clicking in the Hierarchy Panel and selecting **Create Empty**
 
 ![image](https://user-images.githubusercontent.com/97295936/230189733-4f654cd9-02bf-4ae7-8f67-d639064d8db0.png)
 
-Navigating to the Inspector Panel on the right and click **Add Component** and create a new script. We will call this script _BannerAd_ so that we can also create a banner ad in the same script (explained in the next section). We will also rename the Empty Object _Banner Ad_ to make it easier to understand what the object is for.
+Navigating to the Inspector Panel on the right and click **Add Component** and create a new script. We will call this script **AdInitalizer**. We will also rename the Empty Object **Ad Initalizer** to make it easier to understand what the object is for.
 
 ![image](https://user-images.githubusercontent.com/97295936/230189933-f6d68103-88cb-4740-83e4-218ecf2a2345.png)
 
@@ -342,11 +342,12 @@ importing the SDK with ```using GoogleMobileAds.Api;``` and call ```MobileAds.In
 //OTHER IMPORTS
 using GoogleMobileAds.Api;
 
-public class BannerAd: MonoBehavior
+public class AdInitalizer: MonoBehavior
 {
    public void Start()
    {
       MobileAds.Initialize((InitializationStatus initStatus) =>{ });
+      MobileAds.RaiseAdEventsOnUnityMainThread = true;
    }
 
 }
@@ -357,7 +358,9 @@ After that, you are ready to create Ads. The next sections will show you how to 
 
 ### Banner Ad Implementation
 
-In the script, we need to check whether we are serving test ads. We also need a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks.
+Let's navigate to the **game** scene and create a new empty object called **Banner Ad**. Give it a script called **BannerAd**.
+
+In the script, we need to check whether we are serving test ads. We also need a variable that references our banner ad, and three methods to create, load, and destroy the banner ad. It’s important to destroy the banner ad to free up memory, failure to do so will result in memory leaks. Make sure to include the import.
 
 To check whether we are serving test ads, The code below needs to be implemented in the body of our class. The variable ```_adUnitId``` is the AdMob ad unit ID which the banner ad will display.
 ```
