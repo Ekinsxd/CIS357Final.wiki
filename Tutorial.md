@@ -24,10 +24,6 @@ Make sure **Android Build Support** is selected and hit **Continue**
 
 # **[TODO]: Assets Installation**
 
-
-## Android Installation
-To install Android Studio, go to this website: https://developer.android.com/studio and install the latest version of Android Studio. If you don’t own an Android device, you’ll want to configure an emulator to test the app. Make sure that when configuring the emulator the API is higher than 16.
-
 ## Mobile Ads SDK Installation
 The last part of the installation is to install the Mobile Ads Unity plugin which can be found at: https://github.com/googleads/googleads-mobile-unity/releases/tag/v8.0.0. We recommend downloading the GoogleMobileAds-v8.0.0.unitypackage (at the time of this writing).
 
@@ -519,9 +515,11 @@ private void RegisterReloadHandler(InterstitialAd ad)
 }
 ```
 
-The last thing to do is to use the created methods in the methods that load the game over screen or load a different scene. In the ```GoToMainMenu()``` method (which loads a different scene) we will only call the ```DestroyAd()``` method. In the method that loads the game over scene, we want to call ```LoadInterstitialAd()```,```ShowAd()```, and ```RegisterReloadHandler(interstitialAd)``` before displaying the game over scene. Below is an example.
+The last thing to do is to use the created methods in the appropriate methods. In the ```GoToMainMenu()``` method (which loads a different scene) we will only call the ```DestroyAd()``` method. In the ```Start()``` method we want to give it time to load/retrieve the ad since that method is called first and once. In the method that loads the game over scene, we want to call,```ShowAd()```, and ```RegisterReloadHandler(interstitialAd)``` before displaying the game over scene. Below is an example.
 
 ```
+public void Start(){this.LoadInterstitialAd();}
+
 public void GoToMainMenu()
 {
    Time.timeScale = 1f;
@@ -531,7 +529,7 @@ public void GoToMainMenu()
 }
 public void LoadGameOver()
 {
-   this.LoadInterstitialAd();
+   
    this.ShowAd();
    this.RegisterReloadHandler(interstitialAd);
 
@@ -541,9 +539,42 @@ public void LoadGameOver()
  }
 
 ```
+## Building to Android
+
+To build the app, we first need to replace the test ad id with ours. To do this we need to first create one.
+
+To create an Ad id, go to the **Ad units** in the Google AdMob website.
+
+![image](https://user-images.githubusercontent.com/97295936/230748551-217373db-2a22-47bf-a2b4-5d5c856fd542.png)
+
+From here press the **Add ad unit** and select the appropriate ad type.
+
+![image](https://user-images.githubusercontent.com/97295936/230748575-44c09c93-485f-4837-b38a-68306611b0bf.png)
+
+![image](https://user-images.githubusercontent.com/97295936/230748580-2ee7e252-4286-4202-b016-e915d1403b6d.png)
+
+Give it a name and press **Create ad unit**
+
+![image](https://user-images.githubusercontent.com/97295936/230748594-96066a68-e23b-461f-88fb-c58c9c82ceea.png)
+
+From there copy the ad and replace the test ad id in the script.
+
+![image](https://user-images.githubusercontent.com/97295936/230748603-1d93cd74-4e14-430e-8a0e-a179a8e2c5b7.png)
+
+Now in Unity go to **Edit > Project Settings > Player** to change the Minimum API Level to **Android 7.0 'Nougat' (API level 24)**.
+
+![image](https://user-images.githubusercontent.com/97295936/230748657-89f8781c-791a-4fd7-adcd-90da263082f6.png)
+
+Then go to **Assets > External Dependency Manager > Android Resolver > Force Resolve**. Give it some time to resolve.
+
+![image](https://user-images.githubusercontent.com/97295936/230748666-550ba6ac-aa38-4314-86f7-a0787dbf5c52.png)
+
+After that, you can build the project by going to **File > Build Settings** and selecting on **Build** or **Build And Run**. **Build and Run** will run the app on the **Run Device**.
+
+![image](https://user-images.githubusercontent.com/97295936/230748709-776c4bc8-3f2c-42b7-87a9-ac719bac7877.png)
 
 # Conclusion
-Throughout this tutorial you learned how to implement banner and interstitial ads using the Google Ads SDK for Unity. It required installing Unity, Android Studio and the Google Ads SDK with Unity and the SDK being the main focus as Android Studio was only used for building the app. Although we implemented it in a simple game in Unity, their implementation of these ads can apply to any app.
+Throughout this tutorial you learned how to implement banner and interstitial ads using the Google Ads SDK for Unity. It required installing Unity and the Google Ads SDK. Although we implemented it in a simple game in Unity, their implementation of these ads can apply to any app.
 
 For more customization of the ads such as actions to do after clicking on an ad, see the “See Also” section below.
 
