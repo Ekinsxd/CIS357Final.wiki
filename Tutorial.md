@@ -22,8 +22,6 @@ Make sure **Android Build Support** is selected and hit **Continue**
 
 ![image](https://user-images.githubusercontent.com/97295936/230378867-f3da7c60-fc90-4f9f-8606-70c493295b46.png)
 
-# **[TODO]: Assets Installation**
-
 ## Mobile Ads SDK Installation
 The last part of the installation is to install the Mobile Ads Unity plugin which can be found at: https://github.com/googleads/googleads-mobile-unity/releases/tag/v8.0.0. We recommend downloading the GoogleMobileAds-v8.0.0.unitypackage (at the time of this writing).
 
