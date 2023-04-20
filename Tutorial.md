@@ -537,8 +537,48 @@ public void LoadGameOver()
    Time.timeScale = 0f;
    isPaused = true;
  }
-
 ```
+
+## Creating the Game
+In order to create the game We need the following components:
+- Player
+- Enemy
+- Buff/Debuff
+- World
+- Game Controller
+
+### Player
+When creating the player, We need a couple of components:  
+![image](https://user-images.githubusercontent.com/55798068/233439870-d8089a50-e084-4c5c-b1b4-8e40983d9686.png)  
+These Components are all important in their own way. The Transform keeps track of the position, rotation, and scale. The RigidBody takes care of physics. The Collider ensures the rigidbody will collide with other objects. The script is the code for controlling the Player. The animator was given by an asset, but it makes the model move smoothly.  
+The Player can be created by right clicking the hierarchy menu and creating a new 3D > Capsule. Then, fill give the capsule a collider.  
+![image](https://user-images.githubusercontent.com/55798068/233441802-7038556d-5232-48e8-9372-dd2fe426cd8e.png)  
+The Script is then added using the same menu.  
+The main parts of the script are Player Movement, Collision detection, weapon firing, and updating the game manager.  
+The script for player movement can be seen as follows:  
+![image](https://user-images.githubusercontent.com/55798068/233445332-78c363bd-925a-4f25-9de7-3bb2402d2c4d.png)   
+Since we do not want to move the player forward and backwards, we only modify the x position of the transform. The code above translate the touch from x,y from your phone to a point in the world. From there, we can determine how far we should move the character.   
+In order to shoot a bullet from the character we can create a bullet in front of the player with a set velocity.  
+![image](https://user-images.githubusercontent.com/55798068/233445787-77256bab-0631-4d0d-80e0-dbdd6028872a.png)   
+When it comes to collision detection, Unity has a built in function that you use. It can be overriden and the tags of objects can be checked to know what objects you have come into collision with. Our code is the following:  
+![image](https://user-images.githubusercontent.com/55798068/233446129-3be70eb9-63fc-4c84-8bf9-03324935d97f.png)   
+The same is done for triggers, which are also colliders, but don't interact physically. In order to change the state of the game a gamecontroller reference has been found in the player to interact with the controller. In the image above we can see that when the player is hit by an enemy, the controller sets the game to lost.
+
+### Enemy
+Moving on to the enemy, It follows the same format for creating gameobject, but the script is somewhat different.   
+The Enemy has a collision check for bullets, and it's main form of movement checking is with a unity function to look at the player and walk forward. It also checks it's health to determine whether or not to delete itself and add points. This can be seen in the figure below:   
+![image](https://user-images.githubusercontent.com/55798068/233447107-25e030fe-f029-476c-83b2-b0fa30527d8d.png)    
+
+### Buff/Debuff    
+The Buff is a simple Object with a trigger collider that the player script interacts with in order to set the rate of fire in his gun. The game object can be seen below:
+
+### World
+The world comprises of a platform, a de spawning platform, and a script that ensures that the platform stays under the player and zombies. The platform is scripted to inch forward every time the player reaches a threshold of distance away from the edge of the platform. When this update occurs, the script will also randomly spawn enemy, buffs, and de buffs around the newly placed platforms. The script can be seen below:   
+![image](https://user-images.githubusercontent.com/55798068/233448903-30d1354f-fac9-44d0-97e2-7783bd343f22.png)    
+
+
+
+
 ## Building to Android
 
 To build the app, we first need to replace the test ad id with ours. To do this we need to first create one.
